@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package api.user.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "user-service/api/user/v1;v1";
+
+service User {
+  rpc GetUser (GetUserRequest) returns (GetUserReply) {
+    option (google.api.http) = {
+      get: "/user/{citizen_id}"
+    };
+  }
+   // เพิ่มใหม่: ดึง user + policies ผ่าน Temporal workflow
+  rpc GetUserWithPolicies (GetUserWithPoliciesRequest) returns (GetUserWithPoliciesReply) {
+    option (google.api.http) = {
+      get: "/user/{citizen_id}/policies"
+    };
+  }
+}
+
+message GetUserRequest {
+  string citizen_id = 1;
+}
+
+message GetUserReply {
+  string citizen_id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+// เพิ่มใหม่
+message GetUserWithPoliciesRequest {
+  string citizen_id = 1;
+}
+
+message PolicyItem {
+  string policy_number = 1;
+  string type = 2;
+  string status = 3;
+}
+
+message GetUserWithPoliciesReply {
+  string citizen_id = 1;
+  string name = 2;
+  string email = 3;
+  repeated PolicyItem policies = 4;
+}

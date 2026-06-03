@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package api.policy.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "policy-service/api/policy/v1;v1";
+
+service Policy {
+  rpc GetPolicies (GetPoliciesRequest) returns (GetPoliciesReply) {
+    option (google.api.http) = {
+      get: "/policies/{citizen_id}"
+    };
+  }
+}
+
+message GetPoliciesRequest {
+  string citizen_id = 1;
+}
+
+message PolicyItem {
+  string policy_number = 1;
+  string type = 2;
+  string status = 3;
+}
+
+message GetPoliciesReply {
+  string citizen_id = 1;
+  repeated PolicyItem policies = 2;
+}
